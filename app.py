@@ -93,6 +93,9 @@ def strengths_to_row(results, top_n=24):
 BIG_TEMPLATE_PDF = os.path.join("resources", "bigTemplate.pdf")
 TEAM_TEMPLATE_PDF = os.path.join("resources", "teamTemplate.pdf")
 TINY_TEMPLATE_PDF = os.path.join("resources", "tinyTemplate.pdf")
+# Every template PDF needs one placeholder page at index 0 (cover), 4 (VIA report),
+# 8 (Sweet Spot) and 11 (conflict); merge_custom_pages_by_index swaps them by position.
+COMBI_TEMPLATE_PDF = os.path.join("resources", "combiTemplate.pdf")
 CONFLICT_TEMPLATE_DOCX = os.path.join("resources", "Conflict_Template.docx")
 SWEET_SPOT_TEMPLATE_DOCX = os.path.join("resources", "Sweet_Spot_Template.docx")
 COVER_TEMPLATE_DOCX = os.path.join("resources", "coverTemplate.docx")
@@ -108,7 +111,7 @@ st.title("Automated Workbook Creator")
 mode = st.sidebar.radio(
     "Select Mode",
     ["Individual", "Batch", "VIA → Spreadsheet", "VIA → Sweet Spot", "Conflict Report → Conflict Style"])
-template_version = st.sidebar.selectbox("Select Template", ["Open", "Team", "Tiny"])
+template_version = st.sidebar.selectbox("Select Template", ["Open", "Team", "Tiny", "COMBI"])
 
 lab_type = st.sidebar.radio(
     "Select Lab Type",
@@ -123,6 +126,8 @@ elif template_version == "Team":
     template_pdf = TEAM_TEMPLATE_PDF
 elif template_version == "Tiny":
     template_pdf = TINY_TEMPLATE_PDF
+elif template_version == "COMBI":
+    template_pdf = COMBI_TEMPLATE_PDF
 
 # -------------------------------
 # INDIVIDUAL MODE
